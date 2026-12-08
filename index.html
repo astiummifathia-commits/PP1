@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indahnya Perbedaan, Kuatnya Persatuan - PPKn Kelas VI SD</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Fonts: Nunito (Ramah Anak & Modern) -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --hijau-utama: #157347;
+      --hijau-cerah: #20c997;
+      --hijau-muda: #e8f8f2;
+      --kuning-emas: #f5b014;
+      --kuning-muda: #fff8e6;
+      --biru-utama: #0d6efd;
+      --biru-muda: #e7f1ff;
+      --putih: #ffffff;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 50%, #fefce8 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Header & Navigasi */
+    .navbar-custom {
+      background: linear-gradient(90deg, var(--hijau-utama), #198754, var(--biru-utama));
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .badge-bhinneka {
+      background-color: var(--kuning-emas);
+      color: #1e293b;
+      font-weight: 800;
+      border-radius: 50px;
+      padding: 6px 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Card & Tombol Ramah Anak */
+    .card-edu {
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      background: var(--putih);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-edu:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-edu {
+      border-radius: 14px;
+      font-weight: 700;
+      padding: 12px 22px;
+      font-size: 1.05rem;
+      transition: all 0.2s;
+    }
+
+    .btn-edu:active {
+      transform: scale(0.97);
+    }
+
+    .btn-emas {
+      background: linear-gradient(135deg, #f5b014, #f59e0b);
+      color: #1e293b;
+      border: none;
+      box-shadow: 0 4px 12px rgba(245, 176, 20, 0.35);
+    }
+
+    .btn-emas:hover {
+      background: linear-gradient(135deg, #e09e0b, #d97706);
+      color: #000;
+    }
+
+    /* Menu Utama Grid */
+    .menu-pill {
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid transparent;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+
+    .menu-pill.active {
+      background: var(--hijau-utama);
+      color: #fff;
+      border-color: var(--kuning-emas);
+    }
+
+    .menu-pill:hover:not(.active) {
+      border-color: var(--hijau-cerah);
+      background: var(--hijau-muda);
+    }
+
+    /* Animasi Ringan */
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .anim-float {
+      animation: floatAnim 3.5s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section-view {
+      display: none;
+      animation: fadeIn 0.35s ease forwards;
+    }
+    .section-view.active {
+      display: block;
+    }
+
+    /* Materi Tabs */
+    .materi-box {
+      border-left: 6px solid var(--hijau-utama);
+      background: var(--hijau-muda);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    /* Game 4 Drag & Drop / Tap Match */
+    .match-item {
+      cursor: pointer;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      font-weight: 700;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .match-item.selected {
+      border-color: var(--biru-utama);
+      background: var(--biru-muda);
+      transform: scale(1.02);
+    }
+    .match-item.matched {
+      border-color: var(--hijau-utama);
+      background: var(--hijau-muda);
+      color: var(--hijau-utama);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Kuis Option */
+    .quiz-opt {
+      text-align: left;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      background: #fff;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--biru-utama);
+      background: var(--biru-muda);
+    }
+    .quiz-opt.correct {
+      border-color: #198754;
+      background: #d1e7dd;
+      color: #0f5132;
+    }
+    .quiz-opt.wrong {
+      border-color: #dc3545;
+      background: #f8d7da;
+      color: #842029;
+    }
+
+    /* Print Styles */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .card-edu { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR ATAS -->
+  <nav class="navbar navbar-dark navbar-custom sticky-top no-print">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#" onclick="showSection('landing')">
+        <i class="bi bi-globe-asia-australia fs-4 text-warning"></i>
+        <span class="d-none d-sm-inline">Indahnya Perbedaan</span>
+        <span class="d-inline d-sm-none">PPKn VI</span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <span id="navStudentBadge" class="badge bg-light text-dark d-none">
+          <i class="bi bi-person-circle text-success"></i> <span id="navStudentName">Siswa</span>
+        </span>
+        <button id="btnMusic" class="btn btn-sm btn-warning fw-bold rounded-pill px-3" onclick="toggleMusic()">
+          <i class="bi bi-volume-mute-fill" id="musicIcon"></i> <span id="musicText">Musik: OFF</span>
+        </button>
+        <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="showSection('guru')">
+          <i class="bi bi-shield-lock"></i> Guru
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+
+    <!-- MENU NAVIGASI PEMBELAJARAN (Muncul setelah mulai belajar) -->
+    <div id="mainMenuNav" class="row g-2 mb-4 d-none no-print">
+      <div class="col-4 col-md-2">
+        <div class="menu-pill active" id="pill-tujuan" onclick="showSection('tujuan')">
+          <i class="bi bi-bullseye d-block fs-5 text-warning"></i>Tujuan
+        </div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="menu-pill" id="pill-materi" onclick="showSection('materi')">
+          <i class="bi bi-book-half d-block fs-5 text-success"></i>Materi
+        </div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="menu-pill" id="pill-game" onclick="showSection('game')">
+          <i class="bi bi-controller d-block fs-5 text-primary"></i>4 Game
+        </div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="menu-pill" id="pill-kasus" onclick="showSection('kasus')">
+          <i class="bi bi-search-heart d-block fs-5 text-danger"></i>Studi Kasus
+        </div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="menu-pill" id="pill-kuis" onclick="showSection('kuis')">
+          <i class="bi bi-patch-check d-block fs-5 text-info"></i>Evaluasi (15)
+        </div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="menu-pill" id="pill-refleksi" onclick="showSection('refleksi')">
+          <i class="bi bi-journal-text d-block fs-5 text-secondary"></i>Refleksi & Hasil
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         1. HALAMAN PEMBUKA (LANDING PAGE)
+    ===================================================================== -->
+    <section id="sec-landing" class="section-view active">
+      <div class="card card-edu p-4 p-md-5 text-center">
+        <div class="mb-3">
+          <span class="badge-bhinneka">
+            <i class="bi bi-award-fill me-1"></i> BHINNEKA TUNGGAL IKA
+          </span>
+        </div>
+
+        <!-- Ilustrasi SVG Keberagaman Budaya Indonesia -->
+        <div class="my-3 anim-float">
+          <svg width="240" height="140" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <!-- Matahari / Garuda Emas -->
+            <circle cx="160" cy="65" r="45" fill="#fde047" opacity="0.5"/>
+            <circle cx="160" cy="65" r="32" fill="#f5b014"/>
+            <!-- Pulau & Rumah Adat Sederhana -->
+            <path d="M30 140 Q160 110 290 140 L290 165 L30 165 Z" fill="#157347"/>
+            <!-- Rumah Gadang / Honai / Joglo Stylized -->
+            <polygon points="75,130 105,95 135,130" fill="#b45309"/>
+            <rect x="85" y="130" width="40" height="22" fill="#fef3c7"/>
+            <path d="M140,128 Q160,85 180,128 Z" fill="#0d6efd"/>
+            <rect x="148" y="128" width="24" height="24" fill="#ffffff"/>
+            <polygon points="190,130 215,100 240,130" fill="#dc2626"/>
+            <rect x="198" y="130" width="34" height="22" fill="#fde68a"/>
+            <!-- Anak-anak bergandengan tangan -->
+            <circle cx="110" cy="142" r="7" fill="#fcd34d"/>
+            <circle cx="145" cy="142" r="7" fill="#93c5fd"/>
+            <circle cx="175" cy="142" r="7" fill="#6ee7b7"/>
+            <circle cx="210" cy="142" r="7" fill="#fca5a5"/>
+          </svg>
+        </div>
+
+        <h1 class="fw-black display-5 text-success mb-2" style="font-weight: 900;">
+          INDAHNYA PERBEDAAN, KUATNYA PERSATUAN
+        </h1>
+        <p class="lead fw-bold text-primary mb-1">
+          Materi: Menghormati Perbedaan Budaya dan Agama dalam Kehidupan Sehari-hari
+        </p>
+        <p class="text-muted fw-semibold mb-4">
+          Mata Pelajaran: Pendidikan Pancasila | Kelas VI Sekolah Dasar (Kurikulum Merdeka)
+        </p>
+
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <div class="p-4 rounded-4 bg-light border border-2 border-success-subtle">
+              <label for="inputNamaSiswa" class="form-label fw-bold text-dark fs-5">
+                Masukkan Nama Lengkapmu Sebelum Belajar:
+              </label>
+              <input type="text" id="inputNamaSiswa" class="form-control form-control-lg text-center fw-bold mb-3 rounded-3" placeholder="Contoh: Budi Santoso">
+              
+              <label for="inputKelasSiswa" class="form-label fw-bold text-dark">Kelas:</label>
+              <input type="text" id="inputKelasSiswa" class="form-control text-center fw-bold mb-3 rounded-3" value="VI (Enam)">
+
+              <button class="btn btn-edu btn-emas w-100 fs-4 py-3" onclick="mulaiBelajar()">
+                <i class="bi bi-play-circle-fill me-2"></i> MULAI BELAJAR
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tautan Google Docs Cepat -->
+        <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-center gap-2">
+          <a id="linkDocsMateri1" href="#" target="_blank" class="btn btn-outline-success btn-sm rounded-pill fw-bold">
+            <i class="bi bi-file-earmark-text"></i> Buka Materi Pembelajaran Google Docs
+          </a>
+          <a id="linkDocsLkpd1" href="#" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill fw-bold">
+            <i class="bi bi-file-earmark-check"></i> Buka LKPD Google Docs
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. MENU TUJUAN PEMBELAJARAN
+    ===================================================================== -->
+    <section id="sec-tujuan" class="section-view">
+      <div class="card card-edu p-4 p-md-5">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="bg-warning text-dark p-3 rounded-4 fs-3">
+            <i class="bi bi-bullseye"></i>
+          </div>
+          <div>
+            <h2 class="fw-bold text-success mb-0">Capaian & Tujuan Pembelajaran</h2>
+            <p class="text-muted mb-0">Mari kenali target belajarmu hari ini!</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-4 mb-4" style="background: var(--biru-muda); border-left: 6px solid var(--biru-utama);">
+          <h5 class="fw-bold text-primary"><i class="bi bi-star-fill text-warning me-2"></i>Capaian Pembelajaran (Fase C - Kelas VI):</h5>
+          <p class="fs-5 mb-0 fw-semibold text-dark">
+            "Peserta didik mampu menyajikan hasil identifikasi sikap menghormati, menjaga, dan melestarikan keberagaman budaya dalam bingkai Bhinneka Tunggal Ika di lingkungan keluarga, sekolah, dan masyarakat."
+          </p>
+        </div>
+
+        <h5 class="fw-bold text-success mb-3"><i class="bi bi-check2-circle me-2"></i>Tujuan Pembelajaran yang Harus Kamu Capai:</h5>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="p-3 border rounded-4 bg-white h-100 d-flex align-items-center gap-3">
+              <span class="badge bg-success fs-5 rounded-circle">1</span>
+              <span class="fw-semibold">Mengidentifikasi keberagaman budaya dan agama di Indonesia.</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-4 bg-white h-100 d-flex align-items-center gap-3">
+              <span class="badge bg-success fs-5 rounded-circle">2</span>
+              <span class="fw-semibold">Menjelaskan pentingnya menghormati perbedaan budaya dan agama.</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-4 bg-white h-100 d-flex align-items-center gap-3">
+              <span class="badge bg-primary fs-5 rounded-circle">3</span>
+              <span class="fw-semibold">Menganalisis contoh perilaku toleransi dalam kehidupan sehari-hari.</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-4 bg-white h-100 d-flex align-items-center gap-3">
+              <span class="badge bg-primary fs-5 rounded-circle">4</span>
+              <span class="fw-semibold">Membedakan perilaku menghargai dan tidak menghargai perbedaan.</span>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="p-3 border rounded-4 bg-white d-flex align-items-center gap-3">
+              <span class="badge bg-warning text-dark fs-5 rounded-circle">5</span>
+              <span class="fw-semibold">Menyajikan contoh tindakan menjaga dan melestarikan keberagaman di keluarga, sekolah, dan masyarakat.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-end">
+          <button class="btn btn-edu btn-success" onclick="showSection('materi')">
+            Lanjut ke Materi Interaktif <i class="bi bi-arrow-right-circle ms-2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MENU MATERI INTERAKTIF (4 BAGIAN)
+    ===================================================================== -->
+    <section id="sec-materi" class="section-view">
+      <div class="card card-edu p-4 p-md-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+          <div>
+            <h2 class="fw-bold text-success mb-0">Materi Interaktif PPKn</h2>
+            <p class="text-muted mb-0">Klik setiap bagian untuk mempelajari kekayaan budaya dan toleransi Indonesia.</p>
+          </div>
+          <a id="linkDocsMateri2" href="#" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill fw-bold">
+            <i class="bi bi-file-earmark-richtext"></i> Buka Materi Google Docs
+          </a>
+        </div>
+
+        <!-- Navigasi Sub-Materi A, B, C, D -->
+        <ul class="nav nav-pills nav-fill gap-2 mb-4" id="materiTabs">
+          <li class="nav-item">
+            <button class="nav-link active fw-bold rounded-4 py-3" onclick="switchMateri(0, this)">
+              A. Mengenal Keberagaman
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link fw-bold rounded-4 py-3" onclick="switchMateri(1, this)">
+              B. Mengapa Menghormati?
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link fw-bold rounded-4 py-3" onclick="switchMateri(2, this)">
+              C. Contoh Sikap (3 Lingkungan)
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link fw-bold rounded-4 py-3" onclick="switchMateri(3, this)">
+              D. Menjaga & Melestarikan
+            </button>
+          </li>
+        </ul>
+
+        <!-- Konten Materi Dinamis -->
+        <div id="materiContentArea"></div>
+
+        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+          <button class="btn btn-outline-secondary btn-edu" id="btnPrevMateri" onclick="navMateri(-1)">
+            <i class="bi bi-arrow-left"></i> Sebelumnya
+          </button>
+          <button class="btn btn-success btn-edu" id="btnNextMateri" onclick="navMateri(1)">
+            Bagian Berikutnya <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. MENU GAME EDUKASI (4 PERMAINAN)
+    ===================================================================== -->
+    <section id="sec-game" class="section-view">
+      <div class="card card-edu p-4 p-md-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="fw-bold text-primary mb-0"><i class="bi bi-controller me-2"></i>Arena Game Edukasi</h2>
+            <p class="text-muted mb-0">Mainkan keempat permainan untuk mengumpulkan poin persatuan!</p>
+          </div>
+          <div class="bg-warning-subtle border border-warning px-3 py-2 rounded-4 fw-bold">
+            Total Skor Game: <span id="badgeTotalGame" class="text-success fs-5">0</span> Poin
+          </div>
+        </div>
+
+        <!-- Pilihan 4 Game -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <button class="btn btn-outline-success w-100 p-3 rounded-4 fw-bold h-100" onclick="openGame(1)">
+              <i class="bi bi-house-heart fs-2 d-block mb-1"></i>
+              Game 1: Tebak Budaya
+              <span class="badge bg-success d-block mt-1" id="scoreBadgeG1">Skor: 0</span>
+            </button>
+          </div>
+          <div class="col-6 col-md-3">
+            <button class="btn btn-outline-primary w-100 p-3 rounded-4 fw-bold h-100" onclick="openGame(2)">
+              <i class="bi bi-hand-thumbs-up fs-2 d-block mb-1"></i>
+              Game 2: Sikap Terbaik
+              <span class="badge bg-primary d-block mt-1" id="scoreBadgeG2">Skor: 0</span>
+            </button>
+          </div>
+          <div class="col-6 col-md-3">
+            <button class="btn btn-outline-warning text-dark w-100 p-3 rounded-4 fw-bold h-100" onclick="openGame(3)">
+              <i class="bi bi-search fs-2 d-block mb-1"></i>
+              Game 3: Detektif Toleransi
+              <span class="badge bg-warning text-dark d-block mt-1" id="scoreBadgeG3">Skor: 0</span>
+            </button>
+          </div>
+          <div class="col-6 col-md-3">
+            <button class="btn btn-outline-danger w-100 p-3 rounded-4 fw-bold h-100" onclick="openGame(4)">
+              <i class="bi bi-puzzle fs-2 d-block mb-1"></i>
+              Game 4: Pasangkan Budaya
+              <span class="badge bg-danger d-block mt-1" id="scoreBadgeG4">Skor: 0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Bermain -->
+        <div id="gameContainer" class="p-4 rounded-4 bg-light border">
+          <div class="text-center py-4">
+            <i class="bi bi-joystick display-3 text-success"></i>
+            <h4 class="fw-bold mt-2">Pilih Salah Satu Permainan di Atas!</h4>
+            <p class="text-muted">Setiap permainan melatih pemahamanmu tentang keberagaman budaya dan agama.</p>
+          </div>
+        </div>
+
+        <div class="text-end mt-4">
+          <button class="btn btn-edu btn-success" onclick="showSection('kasus')">
+            Lanjut ke Tantangan Studi Kasus <i class="bi bi-arrow-right-circle ms-2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. MENU TANTANGAN STUDI KASUS (5 KASUS)
+    ===================================================================== -->
+    <section id="sec-kasus" class="section-view">
+      <div class="card card-edu p-4 p-md-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <div>
+            <h2 class="fw-bold text-danger mb-0"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Tantangan Studi Kasus</h2>
+            <p class="text-muted mb-0">Analisis 5 peristiwa nyata di sekitar kita dan tuliskan pemikiran terbaikmu!</p>
+          </div>
+          <a id="linkDocsLkpd2" href="#" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill fw-bold">
+            <i class="bi bi-file-earmark-check"></i> Buka LKPD Google Docs
+          </a>
+        </div>
+
+        <!-- Pilih Kasus 1 - 5 -->
+        <div class="d-flex flex-wrap gap-2 mb-4" id="kasusSelector"></div>
+
+        <div id="kasusFormArea" class="p-4 rounded-4 bg-light border"></div>
+
+        <div class="text-end mt-4">
+          <button class="btn btn-edu btn-primary" onclick="showSection('kuis')">
+            Lanjut ke Kuis Evaluasi (15 Soal) <i class="bi bi-arrow-right-circle ms-2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. MENU KUIS EVALUASI (15 SOAL PILIHAN GANDA)
+    ===================================================================== -->
+    <section id="sec-kuis" class="section-view">
+      <div class="card card-edu p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="fw-bold text-success mb-0"><i class="bi bi-patch-check-fill me-2"></i>Kuis Evaluasi Akhir</h2>
+          <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill" id="quizProgressBadge">Soal 1 / 15</span>
+        </div>
+
+        <div class="progress mb-4" style="height: 12px; border-radius: 10px;">
+          <div id="quizProgressBar" class="progress-bar bg-success progress-bar-striped progress-bar-animated" style="width: 6.6%"></div>
+        </div>
+
+        <div id="quizArea"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7 & 8. MENU REFLEKSI & HASIL BELAJAR
+    ===================================================================== -->
+    <section id="sec-refleksi" class="section-view">
+      <div class="card card-edu p-4 p-md-5 mb-4 no-print">
+        <h2 class="fw-bold text-success mb-1"><i class="bi bi-journal-heart me-2"></i>Refleksi Pembelajaran</h2>
+        <p class="text-muted mb-4">Jawablah pertanyaan refleksi berikut dengan jujur sesuai pengalaman belajarmu hari ini.</p>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">1. Apa hal baru yang kamu pelajari hari ini?</label>
+          <textarea id="ref1" class="form-control rounded-3" rows="2" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">2. Mengapa kita harus menghormati perbedaan budaya dan agama?</label>
+          <textarea id="ref2" class="form-control rounded-3" rows="2" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">3. Sikap apa yang akan kamu terapkan mulai hari ini?</label>
+          <textarea id="ref3" class="form-control rounded-3" rows="2" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-bold">4. Bagaimana caramu ikut menjaga persatuan di sekolah?</label>
+          <textarea id="ref4" class="form-control rounded-3" rows="2" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+
+        <button class="btn btn-edu btn-emas w-100 fs-5" onclick="tampilkanHasilAkhir()">
+          <i class="bi bi-trophy-fill me-2"></i> TAMPILKAN SERTIFIKAT & HASIL BELAJAR
+        </button>
+      </div>
+
+      <!-- KARTU HASIL BELAJAR -->
+      <div id="hasilBelajarCard" class="card card-edu p-4 p-md-5 border border-3 border-success d-none">
+        <div class="text-center border-bottom pb-3 mb-4">
+          <span class="badge-bhinneka mb-2 d-inline-block">LAPORAN HASIL BELAJAR PESERTA DIDIK</span>
+          <h2 class="fw-black text-success mt-2">INDAHNYA PERBEDAAN, KUATNYA PERSATUAN</h2>
+          <p class="text-muted mb-0">Pendidikan Pancasila — Kelas VI Sekolah Dasar</p>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="p-3 bg-light rounded-4">
+              <small class="text-muted d-block">Nama Peserta Didik:</small>
+              <h4 class="fw-bold text-dark mb-1" id="resNama">-</h4>
+              <span class="badge bg-primary" id="resKelas">Kelas VI</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 bg-warning-subtle rounded-4 text-md-end">
+              <small class="text-muted d-block">Predikat Pencapaian:</small>
+              <h4 class="fw-bold text-success mb-0" id="resPredikat">-</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 text-center mb-4">
+          <div class="col-4">
+            <div class="p-3 rounded-4 bg-primary text-white">
+              <small>Total Skor Game</small>
+              <h2 class="fw-bold mb-0" id="resTotalGame">0</h2>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-3 rounded-4 bg-success text-white">
+              <small>Nilai Evaluasi</small>
+              <h2 class="fw-bold mb-0" id="resNilai">0</h2>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-3 rounded-4 bg-warning text-dark">
+              <small>Benar / Salah</small>
+              <h4 class="fw-bold mb-0 mt-1"><span id="resBenar">0</span> / <span id="resSalah">0</span></h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-4 bg-light mb-4">
+          <h6 class="fw-bold text-success"><i class="bi bi-chat-quote-fill me-2"></i>Ringkasan Refleksi Peserta Didik:</h6>
+          <div id="resRefleksiText" class="small text-dark" style="white-space: pre-line;"></div>
+        </div>
+
+        <!-- Status Simpan Cloud -->
+        <div id="saveStatusAlert" class="alert alert-info d-none no-print"></div>
+        <div id="generatedDocContainer" class="mb-3 d-none no-print">
+          <a id="btnOpenGeneratedDoc" href="#" target="_blank" class="btn btn-primary w-100 fw-bold rounded-3">
+            <i class="bi bi-file-earmark-word-fill me-2"></i> Buka Laporan Hasil Belajar Otomatis di Google Docs
+          </a>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 justify-content-center no-print">
+          <button id="btnSimpanSpreadsheet" class="btn btn-edu btn-success" onclick="kirimKeSpreadsheet()">
+            <i class="bi bi-cloud-arrow-up-fill me-2"></i> Simpan Hasil ke Google Spreadsheet & Docs
+          </button>
+          <button class="btn btn-edu btn-outline-primary" onclick="window.print()">
+            <i class="bi bi-printer-fill me-2"></i> Cetak / Unduh PDF Hasil Belajar
+          </button>
+          <a id="linkDocsLaporanTemplate" href="#" target="_blank" class="btn btn-edu btn-outline-secondary">
+            <i class="bi bi-folder2-open me-2"></i> Buka Folder/Template Laporan Docs
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. DASHBOARD GURU (INTEGRASI GOOGLE SPREADSHEET & DOCS)
+    ===================================================================== -->
+    <section id="sec-guru" class="section-view">
+      <div class="card card-edu p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="fw-bold text-primary mb-0"><i class="bi bi-person-workspace me-2"></i>Dashboard Guru Kelas VI</h2>
+            <p class="text-muted mb-0">Pantau rekap nilai, refleksi siswa, dan pengaturan Google Docs.</p>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="kembaliDariGuru()">
+            <i class="bi bi-arrow-left"></i> Kembali ke Aplikasi
+          </button>
+        </div>
+
+        <!-- Login PIN Guru -->
+        <div id="guruLoginBox" class="row justify-content-center py-4">
+          <div class="col-md-5 text-center">
+            <div class="p-4 bg-light rounded-4 border">
+              <i class="bi bi-shield-lock-fill display-4 text-primary"></i>
+              <h5 class="fw-bold mt-2">Masukkan PIN Dashboard Guru</h5>
+              <p class="small text-muted">PIN Default: <strong>123456</strong> (dapat diubah di Code.gs)</p>
+              <input type="password" id="inputPinGuru" class="form-control form-control-lg text-center mb-3" placeholder="******">
+              <button class="btn btn-primary btn-edu w-100" onclick="muatDashboardGuru()">
+                Buka Dashboard Guru
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Konten Dashboard Guru -->
+        <div id="guruDashboardContent" class="d-none">
+          <!-- Statistik Kelas -->
+          <div class="row g-3 mb-4 text-center">
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-4 bg-primary text-white">
+                <small>Siswa Selesai</small>
+                <h2 class="fw-bold mb-0" id="statTotalSiswa">0</h2>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-4 bg-success text-white">
+                <small>Rata-Rata Kelas</small>
+                <h2 class="fw-bold mb-0" id="statRataRata">0</h2>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-4 bg-warning text-dark">
+                <small>Nilai Tertinggi</small>
+                <h2 class="fw-bold mb-0" id="statTertinggi">0</h2>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-4 bg-danger text-white">
+                <small>Nilai Terendah</small>
+                <h2 class="fw-bold mb-0" id="statTerendah">0</h2>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Spreadsheet & CSV -->
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a id="btnBukaSpreadsheet" href="#" target="_blank" class="btn btn-success fw-bold rounded-3">
+              <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> Buka Database Google Spreadsheet
+            </a>
+            <button class="btn btn-outline-primary fw-bold rounded-3" onclick="unduhRekapCSV()">
+              <i class="bi bi-download me-1"></i> Unduh Rekap Nilai (.CSV / Excel)
+            </button>
+            <button class="btn btn-outline-secondary fw-bold rounded-3" onclick="muatDashboardGuru()">
+              <i class="bi bi-arrow-clockwise me-1"></i> Segarkan Data
+            </button>
+          </div>
+
+          <!-- Pengaturan Tautan Google Docs -->
+          <div class="p-4 rounded-4 bg-light border mb-4">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-link-45deg me-1"></i>Pengaturan Tautan Google Docs Pembelajaran</h5>
+            <div class="row g-2">
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">URL Materi Google Docs:</label>
+                <input type="text" id="cfgDocMateri" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">URL LKPD Google Docs:</label>
+                <input type="text" id="cfgDocLkpd" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">URL Laporan/Folder Google Docs:</label>
+                <input type="text" id="cfgDocLaporan" class="form-control form-control-sm">
+              </div>
+            </div>
+            <button class="btn btn-sm btn-primary fw-bold mt-3" onclick="simpanKonfigurasiDocs()">
+              <i class="bi bi-save me-1"></i> Simpan Tautan Google Docs
+            </button>
+          </div>
+
+          <!-- Tabel Hasil Belajar Peserta Didik -->
+          <h5 class="fw-bold text-dark mb-3">Rekapitulasi Hasil Belajar & Refleksi Peserta Didik</h5>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle bg-white">
+              <thead class="table-success">
+                <tr>
+                  <th>Waktu</th>
+                  <th>Nama Siswa</th>
+                  <th>Kelas</th>
+                  <th>Total Game</th>
+                  <th>Nilai Evaluasi</th>
+                  <th>B / S</th>
+                  <th>Refleksi</th>
+                  <th>Laporan Docs</th>
+                </tr>
+              </thead>
+              <tbody id="tabelGuruBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT LENGKAP: AUDIO, MATERI, 4 GAME, STUDI KASUS, 15 KUIS, BACKEND
+  ===================================================================== -->
+  <script>
+    // STATE GLOBAL APLIKASI
+    const appState = {
+      nama: "",
+      kelas: "VI (Enam)",
+      started: false,
+      materiIndex: 0,
+      scores: { g1: 0, g2: 0, g3: 0, g4: 0 },
+      kasusAnswers: [{}, {}, {}, {}, {}],
+      quiz: {
+        current: 0,
+        answered: false,
+        benar: 0,
+        salah: 0,
+        nilai: 0,
+        selesai: false
+      },
+      dashboardRows: []
+    };
+
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    window.onload = function() {
+      renderMateri(0);
+      renderKasusSelector();
+      renderKasusForm(0);
+      renderQuizQuestion();
+      
+      // Ambil tautan Google Docs dari backend jika berjalan di GAS
+      if (typeof google !== 'undefined' && google.script) {
+        google.script.run.withSuccessHandler(applyDocsLinks).getAppConfig();
+      }
+    };
+
+    function applyDocsLinks(cfg) {
+      if (!cfg) return;
+      document.getElementById('linkDocsMateri1').href = cfg.docMateri;
+      document.getElementById('linkDocsMateri2').href = cfg.docMateri;
+      document.getElementById('linkDocsLkpd1').href = cfg.docLkpd;
+      document.getElementById('linkDocsLkpd2').href = cfg.docLkpd;
+      document.getElementById('linkDocsLaporanTemplate').href = cfg.docLaporan;
+    }
+
+    // =========================================================================
+    // 1. MUSIK LATAR CERIA RAMAH ANAK (WEB AUDIO API - TANPA FILE EKSTERNAL)
+    // =========================================================================
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicInterval = null;
+
+    function toggleMusic() {
+      const btnIcon = document.getElementById('musicIcon');
+      const btnText = document.getElementById('musicText');
+
+      if (!isMusicPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isMusicPlaying = true;
+        btnIcon.className = "bi bi-volume-up-fill";
+        btnText.innerText = "Musik: ON";
+        startMelodyLoop();
+      } else {
+        isMusicPlaying = false;
+        btnIcon.className = "bi bi-volume-mute-fill";
+        btnText.innerText = "Musik: OFF";
+        clearInterval(musicInterval);
+      }
+    }
+
+    function startMelodyLoop() {
+      // Melodi pentatonik bernuansa Nusantara yang lembut & ceria
+      const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
+      let step = 0;
+      clearInterval(musicInterval);
+      musicInterval = setInterval(() => {
+        if (!isMusicPlaying) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.45);
+        step++;
+      }, 500);
+    }
+
+    // NAVIGASI HALAMAN
+    function mulaiBelajar() {
+      const namaInput = document.getElementById('inputNamaSiswa').value.trim();
+      const kelasInput = document.getElementById('inputKelasSiswa').value.trim();
+      if (!namaInput) {
+        alert("Halo! Silakan tulis nama lengkapmu terlebih dahulu ya.");
+        document.getElementById('inputNamaSiswa').focus();
+        return;
+      }
+      appState.nama = namaInput;
+      appState.kelas = kelasInput || "VI (Enam)";
+      appState.started = true;
+
+      document.getElementById('navStudentName').innerText = appState.nama;
+      document.getElementById('navStudentBadge').classList.remove('d-none');
+      document.getElementById('mainMenuNav').classList.remove('d-none');
+      showSection('tujuan');
+    }
+
+    function showSection(secName) {
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      document.getElementById('sec-' + secName).classList.add('active');
+
+      document.querySelectorAll('.menu-pill').forEach(el => el.classList.remove('active'));
+      const activePill = document.getElementById('pill-' + secName);
+      if (activePill) activePill.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function kembaliDariGuru() {
+      if (appState.started) {
+        showSection('tujuan');
+      } else {
+        showSection('landing');
+      }
+    }
+
+    // =========================================================================
+    // 2. DATA & RENDER MATERI INTERAKTIF (4 BAGIAN)
+    // =========================================================================
+    const dataMateri = [
+      {
+        judul: "Bagian A: Mengenal Keberagaman Indonesia",
+        sub: "Indonesia adalah negara kepulauan yang kaya akan budaya dan agama.",
+        konten: `
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="materi-box h-100">
+                <h5 class="fw-bold text-success"><i class="bi bi-people-fill me-2"></i>1. Keberagaman Suku Bangsa & Bahasa Daerah</h5>
+                <p>Indonesia memiliki lebih dari 1.300 suku bangsa, seperti Suku Jawa, Sunda, Batak, Minangkabau, Dayak, Bugis, Bali, hingga Asmat di Papua. Setiap suku memiliki bahasa daerah (seperti Bahasa Jawa, Sunda, Minang, Bugis) yang dipersatukan oleh <strong>Bahasa Indonesia</strong>.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="materi-box h-100" style="background: var(--kuning-muda); border-color: var(--kuning-emas);">
+                <h5 class="fw-bold text-dark"><i class="bi bi-house-door-fill text-warning me-2"></i>2. Rumah Adat, Pakaian, Tarian & Makanan</h5>
+                <ul class="mb-0">
+                  <li><strong>Rumah Adat:</strong> Rumah Gadang (Sumbar), Joglo (Jawa), Tongkonan (Toraja), Honai (Papua).</li>
+                  <li><strong>Pakaian & Tarian:</strong> Ulos & Tari Tor-tor (Sumut), Kebaya & Tari Pendet (Bali), Baju Bodo (Sulsel).</li>
+                  <li><strong>Makanan Tradisional:</strong> Rendang, Gudeg, Papeda, Pempek, Ayam Betutu.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="materi-box h-100" style="background: var(--biru-muda); border-color: var(--biru-utama);">
+                <h5 class="fw-bold text-primary"><i class="bi bi-building me-2"></i>3. Keberagaman Agama & Tempat Ibadah</h5>
+                <p class="mb-0">Indonesia mengakui 6 agama resmi: <strong>Islam</strong> (Masjid), <strong>Kristen</strong> (Gereja), <strong>Katolik</strong> (Gereja), <strong>Hindu</strong> (Pura), <strong>Buddha</strong> (Vihara), dan <strong>Khonghucu</strong> (Klenteng).</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="materi-box h-100">
+                <h5 class="fw-bold text-success"><i class="bi bi-shield-fill-check me-2"></i>4. Makna Bhinneka Tunggal Ika</h5>
+                <p class="mb-0">Semboyan negara kita tertulis pada pita cengkeraman Garuda Pancasila yang artinya <strong>"Berbeda-beda tetapi tetap satu jua"</strong>. Meski berbeda suku, bahasa, dan agama, kita tetap satu bangsa Indonesia.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        judul: "Bagian B: Mengapa Kita Harus Menghormati Perbedaan?",
+        sub: "Perbedaan adalah anugerah Tuhan Yang Maha Esa yang memperkaya bangsa.",
+        konten: `
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="p-4 rounded-4 border bg-white h-100">
+                <h5 class="fw-bold text-primary">1. Setiap Manusia Memiliki Hak untuk Dihormati</h5>
+                <p>Semua orang memiliki martabat dan hak yang sama sejak lahir, tanpa memandang warna kulit, suku, ataupun agamanya.</p>
+                <h5 class="fw-bold text-success mt-3">2. Perbedaan Bukan Alasan untuk Bermusuhan</h5>
+                <p class="mb-0">Bayangkan jika pelangi hanya punya satu warna, tentu kurang indah. Begitu juga Indonesia, perbedaan justru membuat hidup lebih berwarna dan saling melengkapi.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-4 rounded-4 border bg-white h-100">
+                <h5 class="fw-bold text-warning">3. Pentingnya Toleransi & Persatuan</h5>
+                <p>Toleransi adalah sikap saling menghargai dan memberi kebebasan kepada orang lain untuk menjalankan keyakinan dan budayanya.</p>
+                <h5 class="fw-bold text-danger mt-3">4. Dampak Positif Saling Menghormati</h5>
+                <ul class="mb-0">
+                  <li>Tercipta kerukunan dan kedamaian di kelas maupun masyarakat.</li>
+                  <li>Menghindari pertengkaran dan perpecahan.</li>
+                  <li>Memperkuat persatuan dan kesatuan NKRI.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        judul: "Bagian C: Contoh Sikap Menghormati Perbedaan",
+        sub: "Penerapan sikap toleransi di lingkungan Keluarga, Sekolah, dan Masyarakat.",
+        konten: `
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="p-4 rounded-4 h-100" style="background: var(--hijau-muda); border-top: 5px solid var(--hijau-utama);">
+                <h5 class="fw-bold text-success"><i class="bi bi-house-heart-fill me-2"></i>1. Lingkungan Keluarga</h5>
+                <ul>
+                  <li>Menghargai tradisi keluarga yang berbeda (misalnya keluarga besar dari dua suku berbeda).</li>
+                  <li>Menghormati anggota keluarga yang memiliki kebiasaan berbeda.</li>
+                  <li>Tidak memaksakan keyakinan atau kehendak kepada anggota keluarga lain.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 rounded-4 h-100" style="background: var(--biru-muda); border-top: 5px solid var(--biru-utama);">
+                <h5 class="fw-bold text-primary"><i class="bi bi-backpack-fill me-2"></i>2. Lingkungan Sekolah</h5>
+                <ul>
+                  <li>Berteman dengan siapa saja tanpa membeda-bedakan suku dan agama.</li>
+                  <li>Menghormati teman yang sedang beribadah atau berpuasa.</li>
+                  <li>Tidak mengejek logat bahasa, pakaian adat, dan budaya teman.</li>
+                  <li>Bekerja sama dalam kelompok belajar tanpa membedakan latar belakang.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 rounded-4 h-100" style="background: var(--kuning-muda); border-top: 5px solid var(--kuning-emas);">
+                <h5 class="fw-bold text-dark"><i class="bi bi-people-fill text-warning me-2"></i>3. Lingkungan Masyarakat</h5>
+                <ul>
+                  <li>Menghormati perayaan hari besar agama lain (menjaga ketenangan saat ibadah).</li>
+                  <li>Ikut menjaga keamanan dan ketertiban lingkungan bersama warga.</li>
+                  <li>Mengikuti kegiatan kerja bakti dan gotong royong.</li>
+                  <li>Menjaga dan melestarikan budaya daerah setempat.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        judul: "Bagian D: Cara Menjaga dan Melestarikan Keberagaman",
+        sub: "Tindakan nyata yang dapat dilakukan pelajar kelas VI SD.",
+        konten: `
+          <div class="p-4 rounded-4 bg-light border">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="d-flex gap-3 align-items-start bg-white p-3 rounded-3 shadow-sm">
+                  <span class="badge bg-success fs-5">1</span>
+                  <div>
+                    <h6 class="fw-bold mb-1">Mempelajari Budaya Daerah</h6>
+                    <p class="small mb-0">Belajar menari tarian tradisional, memainkan alat musik daerah (angklung, gamelan), atau mengenal cerita rakyat.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex gap-3 align-items-start bg-white p-3 rounded-3 shadow-sm">
+                  <span class="badge bg-primary fs-5">2</span>
+                  <div>
+                    <h6 class="fw-bold mb-1">Menggunakan Bahasa Daerah Secara Tepat</h6>
+                    <p class="small mb-0">Bangga berbahasa daerah saat di rumah dan tetap memakai Bahasa Indonesia saat bersama teman dari daerah lain.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex gap-3 align-items-start bg-white p-3 rounded-3 shadow-sm">
+                  <span class="badge bg-warning text-dark fs-5">3</span>
+                  <div>
+                    <h6 class="fw-bold mb-1">Mengenalkan Kesenian Tradisional</h6>
+                    <p class="small mb-0">Ikut tampil dalam pentas seni sekolah atau menggunakan produk kerajinan lokal seperti batik dan tenun.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex gap-3 align-items-start bg-white p-3 rounded-3 shadow-sm">
+                  <span class="badge bg-danger fs-5">4</span>
+                  <div>
+                    <h6 class="fw-bold mb-1">Menghormati Tradisi Daerah Lain & Menjaga Kerukunan</h6>
+                    <p class="small mb-0">Menonton pertunjukan budaya daerah lain dengan apresiasi positif dan tidak merendahkannya.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function renderMateri(idx) {
+      appState.materiIndex = idx;
+      const item = dataMateri[idx];
+      document.getElementById('materiContentArea').innerHTML = `
+        <h4 class="fw-bold text-dark mb-1">${item.judul}</h4>
+        <p class="text-muted mb-3">${item.sub}</p>
+        ${item.konten}
+      `;
+
+      const tabs = document.querySelectorAll('#materiTabs .nav-link');
+      tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+
+      document.getElementById('btnPrevMateri').disabled = (idx === 0);
+      document.getElementById('btnNextMateri').innerHTML = (idx === dataMateri.length - 1)
+        ? 'Lanjut ke 4 Game Edukasi <i class="bi bi-controller ms-1"></i>'
+        : 'Bagian Berikutnya <i class="bi bi-arrow-right ms-1"></i>';
+    }
+
+    function switchMateri(idx, btn) {
+      renderMateri(idx);
+    }
+
+    function navMateri(dir) {
+      const next = appState.materiIndex + dir;
+      if (next >= dataMateri.length) {
+        showSection('game');
+      } else if (next >= 0) {
+        renderMateri(next);
+      }
+    }
+
+    // =========================================================================
+    // 3. LOGIKA 4 PERMAINAN EDUKASI
+    // =========================================================================
+    function updateGameScoreDisplay() {
+      const total = appState.scores.g1 + appState.scores.g2 + appState.scores.g3 + appState.scores.g4;
+      document.getElementById('scoreBadgeG1').innerText = "Skor: " + appState.scores.g1;
+      document.getElementById('scoreBadgeG2').innerText = "Skor: " + appState.scores.g2;
+      document.getElementById('scoreBadgeG3').innerText = "Skor: " + appState.scores.g3;
+      document.getElementById('scoreBadgeG4').innerText = "Skor: " + appState.scores.g4;
+      document.getElementById('badgeTotalGame').innerText = total;
+    }
+
+    // --- GAME 1: TEBAK BUDAYA NUSANTARA ---
+    const g1Questions = [
+      {
+        ikon: "🏠 Atap melengkung runcing seperti tanduk kerbau",
+        tanya: "Rumah adat dengan atap menyerupai tanduk kerbau ini berasal dari provinsi mana?",
+        opsi: ["Sumatera Barat (Rumah Gadang)", "Jawa Tengah (Joglo)", "Papua (Honai)", "Sulawesi Selatan (Tongkonan)"],
+        benar: 0
+      },
+      {
+        ikon: "🎋 Alat musik bambu yang dimainkan dengan cara digoyangkan",
+        tanya: "Alat musik tradisional dari Jawa Barat yang diakui UNESCO ini bernama...",
+        opsi: ["Sasando", "Angklung", "Tifa", "Kolintang"],
+        benar: 1
+      },
+      {
+        ikon: "💃 Tarian duduk berkelompok dengan gerakan tangan sangat cepat dan kompak",
+        tanya: "Tarian tradisional yang berasal dari Provinsi Aceh ini adalah...",
+        opsi: ["Tari Kecak", "Tari Piring", "Tari Saman", "Tari Jaipong"],
+        benar: 2
+      },
+      {
+        ikon: "👘 Kain tenun khas masyarakat Batak yang sering diberikan pada acara adat",
+        tanya: "Pakaian/kain adat khas Sumatera Utara ini disebut...",
+        opsi: ["Batik", "Songket", "Ulos", "Tenun Ikat"],
+        benar: 2
+      }
+    ];
+    let g1Step = 0;
+
+    // --- GAME 2: PILIH SIKAP TERBAIK ---
+    const g2Questions = [
+      {
+        situasi: "Temanmu sedang menjalankan ibadah sesuai agamanya di ruang ibadah sekolah. Sikap yang sebaiknya kamu lakukan adalah...",
+        opsi: [
+          "Mengajaknya mengobrol dengan suara keras",
+          "Menjaga ketenangan dan tidak mengganggunya",
+          "Menertawakan cara ibadahnya",
+          "Memintanya menunda ibadah demi bermain"
+        ],
+        benar: 1,
+        penjelasan: "Menjaga ketenangan saat teman beribadah merupakan wujud nyata toleransi beragama dan pengamalan sila pertama Pancasila."
+      },
+      {
+        situasi: "Di kelasmu ada siswa pindahan dari daerah lain yang berbicara dengan logat daerah yang unik. Sikapmu sebaiknya...",
+        opsi: [
+          "Menirukan logatnya untuk bahan candaan",
+          "Menjauhinya karena sulit dimengerti",
+          "Menyambutnya dengan ramah dan berteman baik",
+          "Memintanya tidak berbicara di depan kelas"
+        ],
+        benar: 2,
+        penjelasan: "Logat daerah adalah kekayaan budaya Indonesia. Menyambut teman dengan ramah memperkuat persatuan di sekolah."
+      },
+      {
+        situasi: "Warga di lingkungan rumahmu mengadakan kerja bakti membersihkan selokan, sementara ada tetangga yang berbeda agama denganmu. Sikap terbaik adalah...",
+        opsi: [
+          "Bekerja sama membersihkan lingkungan dengan rukun",
+          "Hanya bekerja sama dengan warga yang seagama",
+          "Tidak ikut kerja bakti karena berbeda latar belakang",
+          "Membagi wilayah kerja berdasarkan suku"
+        ],
+        benar: 0,
+        penjelasan: "Gotong royong di masyarakat dilakukan tanpa membeda-bedakan suku maupun agama demi kepentingan bersama."
+      }
+    ];
+    let g2Step = 0;
+
+    // --- GAME 3: MISI DETEKTIF TOLERANSI ---
+    const g3Levels = [
+      {
+        level: "Level 1: Detektif Kelas",
+        cerita: "Saat jam istirahat, Rina membawa makanan khas daerahnya (Papeda). Edo mengejek bau dan bentuk makanan tersebut di depan teman-teman.",
+        tanya: "Apakah tindakan Edo termasuk toleransi, dan apa solusi terbaiknya?",
+        opsi: [
+          "Tidak Toleransi — Solusinya: Edo meminta maaf dan menghargai makanan khas daerah lain",
+          "Toleransi — Solusinya: Rina tidak boleh membawa makanan daerah lagi",
+          "Tidak Toleransi — Solusinya: Rina membalas mengejek makanan Edo"
+        ],
+        benar: 0
+      },
+      {
+        level: "Level 2: Detektif Lingkungan",
+        cerita: "Menjelang perayaan Hari Raya Nyepi, pemuda desa membantu menjaga ketertiban agar umat Hindu dapat melaksanakan Catur Brata Penyepian dengan khusyuk.",
+        tanya: "Identifikasi perilaku dalam cerita tersebut!",
+        opsi: [
+          "Perilaku Tidak Toleransi karena ikut campur urusan orang lain",
+          "Perilaku Toleransi Tinggi yang memperkuat kerukunan antarumat beragama",
+          "Perilaku Biasa yang tidak berdampak pada persatuan"
+        ],
+        benar: 1
+      },
+      {
+        level: "Level 3: Detektif Pentas Seni",
+        cerita: "Kelompok tari kelas VI kesulitan menentukan tarian untuk pentas seni karena anggota kelompok berasal dari suku Jawa, Minang, dan Papua.",
+        tanya: "Solusi terbaik yang mencerminkan Bhinneka Tunggal Ika adalah...",
+        opsi: [
+          "Memilih tarian dari suku yang jumlah anggotanya paling banyak saja",
+          "Membatalkan penampilan kelompok agar tidak bertengkar",
+          "Bermusyawarah memadukan gerakan/lagu Nusantara atau memilih secara adil bersama"
+        ],
+        benar: 2
+      }
+    ];
+    let g3Step = 0;
+
+    // --- GAME 4: PASANGKAN PASANGAN BUDAYA (DRAG & DROP + KLIK LAYAR SENTUH) ---
+    const g4Pairs = [
+      { id: "p1", kiri: "🏯 Pura", kanan: "Tempat Ibadah Umat Hindu" },
+      { id: "p2", kiri: "🏠 Rumah Honai", kanan: "Rumah Adat dari Papua" },
+      { id: "p3", kiri: "🎶 Sasando", kanan: "Alat Musik Petik dari NTT" },
+      { id: "p4", kiri: "🏮 Klenteng", kanan: "Tempat Ibadah Umat Khonghucu" }
+    ];
+    let g4SelectedLeft = null;
+    let g4MatchedCount = 0;
+
+    function openGame(num) {
+      const box = document.getElementById('gameContainer');
+      if (num === 1) {
+        g1Step = 0;
+        appState.scores.g1 = 0;
+        updateGameScoreDisplay();
+        renderG1();
+      } else if (num === 2) {
+        g2Step = 0;
+        appState.scores.g2 = 0;
+        updateGameScoreDisplay();
+        renderG2();
+      } else if (num === 3) {
+        g3Step = 0;
+        appState.scores.g3 = 0;
+        updateGameScoreDisplay();
+        renderG3();
+      } else if (num === 4) {
+        g4SelectedLeft = null;
+        g4MatchedCount = 0;
+        appState.scores.g4 = 0;
+        updateGameScoreDisplay();
+        renderG4();
+      }
+    }
+
+    function renderG1() {
+      const box = document.getElementById('gameContainer');
+      if (g1Step >= g1Questions.length) {
+        box.innerHTML = `<div class="text-center py-3"><h4 class="fw-bold text-success">🎉 Game 1 Selesai!</h4><p class="fs-5">Skor Tebak Budaya Nusantara: <strong>${appState.scores.g1} Poin</strong></p><button class="btn btn-primary rounded-pill" onclick="openGame(2)">Lanjut Game 2</button></div>`;
+        return;
+      }
+      const q = g1Questions[g1Step];
+      box.innerHTML = `
+        <span class="badge bg-success mb-2">Game 1: Tebak Budaya (${g1Step + 1}/${g1Questions.length})</span>
+        <div class="p-3 bg-white rounded-4 border mb-3 text-center">
+          <div class="fs-4 fw-bold text-primary mb-2">${q.ikon}</div>
+          <p class="fw-bold mb-0">${q.tanya}</p>
+        </div>
+        <div class="row g-2">
+          ${q.opsi.map((op, i) => `
+            <div class="col-md-6">
+              <button class="btn btn-outline-dark w-100 text-start p-3 rounded-3 fw-semibold" onclick="answerG1(${i})">${op}</button>
+            </div>
+          `).join('')}
+        </div>
+        <div id="g1Feedback" class="mt-3"></div>
+      `;
+    }
+
+    function answerG1(idx) {
+      const q = g1Questions[g1Step];
+      const fb = document.getElementById('g1Feedback');
+      if (idx === q.benar) {
+        appState.scores.g1 += 25;
+        updateGameScoreDisplay();
+        fb.innerHTML = `<div class="alert alert-success fw-bold">✅ Benar Sekali! (+25 Poin)</div>`;
+      } else {
+        fb.innerHTML = `<div class="alert alert-danger fw-bold">❌ Kurang tepat. Jawaban yang benar: ${q.opsi[q.benar]}</div>`;
+      }
+      setTimeout(() => { g1Step++; renderG1(); }, 1200);
+    }
+
+    function renderG2() {
+      const box = document.getElementById('gameContainer');
+      if (g2Step >= g2Questions.length) {
+        box.innerHTML = `<div class="text-center py-3"><h4 class="fw-bold text-primary">🎉 Game 2 Selesai!</h4><p class="fs-5">Skor Pilih Sikap Terbaik: <strong>${appState.scores.g2} Poin</strong></p><button class="btn btn-warning fw-bold rounded-pill" onclick="openGame(3)">Lanjut Game 3</button></div>`;
+        return;
+      }
+      const q = g2Questions[g2Step];
+      box.innerHTML = `
+        <span class="badge bg-primary mb-2">Game 2: Pilih Sikap Terbaik (${g2Step + 1}/${g2Questions.length})</span>
+        <div class="p-3 bg-white rounded-4 border mb-3">
+          <p class="fw-bold fs-5 mb-0">${q.situasi}</p>
+        </div>
+        <div class="d-grid gap-2">
+          ${q.opsi.map((op, i) => `
+            <button class="btn btn-outline-primary text-start p-3 rounded-3 fw-semibold" onclick="answerG2(${i})">${op}</button>
+          `).join('')}
+        </div>
+        <div id="g2Feedback" class="mt-3"></div>
+      `;
+    }
+
+    function answerG2(idx) {
+      const q = g2Questions[g2Step];
+      const fb = document.getElementById('g2Feedback');
+      if (idx === q.benar) {
+        appState.scores.g2 += 30;
+        updateGameScoreDisplay();
+        fb.innerHTML = `<div class="alert alert-success"><strong>✅ Tepat! (+30 Poin)</strong><br>${q.penjelasan}</div>`;
+      } else {
+        fb.innerHTML = `<div class="alert alert-warning"><strong>⚠️ Belum tepat.</strong><br>${q.penjelasan}</div>`;
+      }
+      setTimeout(() => { g2Step++; renderG2(); }, 2200);
+    }
+
+    function renderG3() {
+      const box = document.getElementById('gameContainer');
+      if (g3Step >= g3Levels.length) {
+        box.innerHTML = `<div class="text-center py-3"><h4 class="fw-bold text-warning">🕵️ Misi Detektif Toleransi Selesai!</h4><p class="fs-5">Skor Detektif: <strong>${appState.scores.g3} Poin</strong></p><button class="btn btn-danger rounded-pill" onclick="openGame(4)">Lanjut Game 4</button></div>`;
+        return;
+      }
+      const lv = g3Levels[g3Step];
+      box.innerHTML = `
+        <span class="badge bg-warning text-dark mb-2">Game 3: ${lv.level}</span>
+        <div class="p-3 bg-white rounded-4 border mb-3">
+          <p class="mb-2"><strong>Kasus:</strong> ${lv.cerita}</p>
+          <p class="fw-bold text-primary mb-0">${lv.tanya}</p>
+        </div>
+        <div class="d-grid gap-2">
+          ${lv.opsi.map((op, i) => `
+            <button class="btn btn-outline-dark text-start p-3 rounded-3 fw-semibold" onclick="answerG3(${i})">${op}</button>
+          `).join('')}
+        </div>
+        <div id="g3Feedback" class="mt-3"></div>
+      `;
+    }
+
+    function answerG3(idx) {
+      const lv = g3Levels[g3Step];
+      const fb = document.getElementById('g3Feedback');
+      if (idx === lv.benar) {
+        appState.scores.g3 += 35;
+        updateGameScoreDisplay();
+        fb.innerHTML = `<div class="alert alert-success fw-bold">✅ Analisis Detektif Akurat! (+35 Poin)</div>`;
+      } else {
+        fb.innerHTML = `<div class="alert alert-danger fw-bold">❌ Coba analisis lagi ya! Jawaban tepat: ${lv.opsi[lv.benar]}</div>`;
+      }
+      setTimeout(() => { g3Step++; renderG3(); }, 1800);
+    }
+
+    function renderG4() {
+      const box = document.getElementById('gameContainer');
+      const shuffledRight = [...g4Pairs].sort(() => Math.random() - 0.5);
+
+      box.innerHTML = `
+        <span class="badge bg-danger mb-2">Game 4: Pasangkan Pasangan Budaya</span>
+        <p class="small text-muted mb-3"><strong>Cara Bermain:</strong> Seret (Drag & Drop) item di kolom kiri ke pasangannya di kanan, <strong>ATAU klik</strong> item kiri lalu klik pasangannya di kanan (mudah untuk layar sentuh HP/Tablet).</p>
+        <div class="row g-3">
+          <div class="col-6 d-grid gap-2">
+            ${g4Pairs.map(p => `
+              <div class="match-item" id="left-${p.id}" draggable="true"
+                   ondragstart="dragG4(event, '${p.id}')"
+                   onclick="selectLeftG4('${p.id}')">
+                ${p.kiri}
+              </div>
+            `).join('')}
+          </div>
+          <div class="col-6 d-grid gap-2">
+            ${shuffledRight.map(p => `
+              <div class="match-item" id="right-${p.id}"
+                   ondragover="event.preventDefault()"
+                   ondrop="dropG4(event, '${p.id}')"
+                   onclick="selectRightG4('${p.id}')">
+                ${p.kanan}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div id="g4Feedback" class="mt-3 fw-bold"></div>
+      `;
+    }
+
+    function dragG4(ev, id) {
+      g4SelectedLeft = id;
+      ev.dataTransfer.setData("text/plain", id);
+    }
+
+    function dropG4(ev, rightId) {
+      ev.preventDefault();
+      const leftId = ev.dataTransfer.getData("text/plain") || g4SelectedLeft;
+      checkMatchG4(leftId, rightId);
+    }
+
+    function selectLeftG4(id) {
+      document.querySelectorAll('[id^="left-"]').forEach(el => el.classList.remove('selected'));
+      g4SelectedLeft = id;
+      document.getElementById('left-' + id).classList.add('selected');
+    }
+
+    function selectRightG4(rightId) {
+      if (!g4SelectedLeft) {
+        document.getElementById('g4Feedback').innerHTML = `<span class="text-warning">Pilih item budaya di kolom kiri terlebih dahulu!</span>`;
+        return;
+      }
+      checkMatchG4(g4SelectedLeft, rightId);
+    }
+
+    function checkMatchG4(leftId, rightId) {
+      const fb = document.getElementById('g4Feedback');
+      if (leftId === rightId) {
+        document.getElementById('left-' + leftId).classList.remove('selected');
+        document.getElementById('left-' + leftId).classList.add('matched');
+        document.getElementById('right-' + rightId).classList.add('matched');
+        g4SelectedLeft = null;
+        g4MatchedCount++;
+        appState.scores.g4 += 25;
+        updateGameScoreDisplay();
+        fb.innerHTML = `<span class="text-success">✅ Cocok! (+25 Poin)</span>`;
+        if (g4MatchedCount === g4Pairs.length) {
+          fb.innerHTML = `<div class="alert alert-success mt-2">🎉 Hebat! Semua pasangan budaya berhasil dicocokkan! Skor Game 4: ${appState.scores.g4} Poin.</div>`;
+        }
+      } else {
+        fb.innerHTML = `<span class="text-danger">❌ Pasangan belum cocok, coba lagi!</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 4. DATA & FORM TANTANGAN STUDI KASUS (5 KASUS)
+    // =========================================================================
+    const daftarKasus = [
+      "Kasus 1: Ada teman yang diejek karena menggunakan bahasa daerah saat berbicara dengan orang tuanya.",
+      "Kasus 2: Seorang teman tidak diajak bermain saat jam istirahat karena berbeda agama.",
+      "Kasus 3: Warga bekerja sama membersihkan lingkungan menjelang perayaan hari besar agama.",
+      "Kasus 4: Sekolah mengadakan pentas seni dengan menampilkan berbagai budaya daerah dari seluruh Nusantara.",
+      "Kasus 5: Ada peserta didik yang tidak menghargai dan mencela makanan tradisional daerah lain."
+    ];
+    let currentKasusIdx = 0;
+
+    function renderKasusSelector() {
+      const wrap = document.getElementById('kasusSelector');
+      wrap.innerHTML = daftarKasus.map((_, i) => `
+        <button class="btn ${i === currentKasusIdx ? 'btn-danger' : 'btn-outline-danger'} fw-bold rounded-pill" onclick="simpanDanGantiKasus(${i})">
+          Studi Kasus ${i + 1}
+        </button>
+      `).join('');
+    }
+
+    function simpanDanGantiKasus(nextIdx) {
+      saveCurrentKasusInputs();
+      currentKasusIdx = nextIdx;
+      renderKasusSelector();
+      renderKasusForm(nextIdx);
+    }
+
+    function saveCurrentKasusInputs() {
+      const f1 = document.getElementById('k_masalah');
+      if (!f1) return;
+      appState.kasusAnswers[currentKasusIdx] = {
+        masalah: document.getElementById('k_masalah').value,
+        sikap: document.getElementById('k_sikap').value,
+        alasan: document.getElementById('k_alasan').value,
+        solusi: document.getElementById('k_solusi').value,
+        tindakan: document.getElementById('k_tindakan').value
+      };
+    }
+
+    function renderKasusForm(idx) {
+      const saved = appState.kasusAnswers[idx] || {};
+      document.getElementById('kasusFormArea').innerHTML = `
+        <div class="alert alert-warning border-warning fw-bold fs-5">
+          ${daftarKasus[idx]}
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">1. Identifikasi Masalah:</label>
+            <textarea id="k_masalah" class="form-control" rows="2" placeholder="Apa inti peristiwa/masalah pada kasus ini?">${saved.masalah || ''}</textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">2. Sikap yang Seharusnya Dilakukan:</label>
+            <textarea id="k_sikap" class="form-control" rows="2" placeholder="Bagaimana sikap terpuji yang harus ditunjukkan?">${saved.sikap || ''}</textarea>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold">3. Jelaskan Alasan:</label>
+            <textarea id="k_alasan" class="form-control" rows="2" placeholder="Mengapa sikap tersebut penting?">${saved.alasan || ''}</textarea>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold">4. Berikan Solusi:</label>
+            <textarea id="k_solusi" class="form-control" rows="2" placeholder="Apa jalan keluar terbaiknya?">${saved.solusi || ''}</textarea>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold">5. Tindakan Nyata yang Dapat Dilakukan:</label>
+            <textarea id="k_tindakan" class="form-control" rows="2" placeholder="Contoh aksi nyata yang bisa kamu lakukan...">${saved.tindakan || ''}</textarea>
+          </div>
+        </div>
+        <div class="mt-3 text-end">
+          <button class="btn btn-success btn-sm fw-bold rounded-pill px-3" onclick="saveCurrentKasusInputs(); alert('Jawaban Studi Kasus ${idx + 1} tersimpan sementara!')">
+            <i class="bi bi-check-circle me-1"></i> Simpan Jawaban Kasus ${idx + 1}
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. KUIS EVALUASI (15 SOAL PILIHAN GANDA, TERKUNCI SETELAH DIKIRIM)
+    // =========================================================================
+    const soalKuis15 = [
+      {
+        tanya: "1. Semboyan bangsa Indonesia yang tertulis pada pita burung Garuda Pancasila dan bermakna 'Berbeda-beda tetapi tetap satu jua' adalah...",
+        opsi: ["Tut Wuri Handayani", "Bhinneka Tunggal Ika", "Ing Ngarsa Sung Tuladha", "Bersatu Kita Teguh"],
+        benar: 1,
+        jelas: "Bhinneka Tunggal Ika berasal dari kitab Sutasoma karya Mpu Tantular yang berarti berbeda-beda tetapi tetap satu jua.",
+        petunjuk: "Ingat kembali semboyan resmi pada lambang negara Garuda Pancasila di Bagian A materi."
+      },
+      {
+        tanya: "2. Di kelas VI terdapat siswa yang berasal dari suku Jawa, Batak, Bugis, dan Dayak. Agar komunikasi berjalan lancar dan mempererat persatuan, bahasa yang sebaiknya digunakan saat berdiskusi bersama adalah...",
+        opsi: ["Bahasa daerah masing-masing", "Bahasa asing", "Bahasa Indonesia", "Bahasa isyarat saja"],
+        benar: 2,
+        jelas: "Bahasa Indonesia adalah bahasa persatuan yang menjembatani komunikasi antarsuku bangsa di Indonesia.",
+        petunjuk: "Pikirkan bahasa nasional yang dipahami oleh seluruh suku bangsa di Indonesia."
+      },
+      {
+        tanya: "3. Sikap saling menghargai, menghormati, dan memberi kebebasan kepada orang lain untuk menjalankan ibadah sesuai keyakinannya disebut...",
+        opsi: ["Egoisme", "Toleransi", "Individualisme", "Diskriminasi"],
+        benar: 1,
+        jelas: "Toleransi adalah sikap tenggang rasa dan saling menghormati perbedaan keyakinan maupun budaya.",
+        petunjuk: "Pelajari kembali Bagian B tentang pengertian sikap saling menghargai perbedaan."
+      },
+      {
+        tanya: "4. Rumah adat Tongkonan yang memiliki atap melengkung menyerupai perahu berasal dari daerah...",
+        opsi: ["Tana Toraja, Sulawesi Selatan", "Minangkabau, Sumatera Barat", "Yogyakarta, Jawa", "Bali"],
+        benar: 0,
+        jelas: "Rumah Tongkonan adalah rumah adat masyarakat Toraja di Sulawesi Selatan.",
+        petunjuk: "Cek kembali contoh rumah adat Nusantara pada Bagian A materi."
+      },
+      {
+        tanya: "5. Ketika teman sebangkumu sedang menjalankan ibadah puasa di bulan Ramadan, sikap toleransi yang tepat saat jam istirahat adalah...",
+        opsi: ["Makan dan minum dengan sengaja di depannya", "Menghormatinya dengan makan di tempat yang wajar dan tidak mengganggunya", "Memaksanya ikut makan bersama", "Mengejeknya karena terlihat lemas"],
+        benar: 1,
+        jelas: "Menghormati teman yang berpuasa menunjukkan kepedulian dan toleransi antarumat beragama di sekolah.",
+        petunjuk: "Lihat contoh sikap menghormati perbedaan di lingkungan sekolah (Bagian C)."
+      },
+      {
+        tanya: "6. Di lingkungan keluarga, ayah berasal dari suku Sunda dan ibu berasal dari suku Minang. Sikap anak yang mencerminkan penghargaan terhadap keberagaman keluarga adalah...",
+        opsi: ["Hanya mau mempelajari budaya ayah saja", "Merendahkan tradisi keluarga ibu", "Menghargai dan mempelajari kedua tradisi keluarga dengan bangga", "Menolak menghadiri acara adat keluarga"],
+        benar: 2,
+        jelas: "Menghargai kedua tradisi orang tua menjaga keharmonisan dan melestarikan budaya keluarga.",
+        petunjuk: "Perhatikan contoh sikap di lingkungan keluarga pada Bagian C materi."
+      },
+      {
+        tanya: "7. Warga Desa Sukamaju bersama-sama menjaga keamanan dan ketertiban lingkungan saat umat Kristiani merayakan Hari Raya Natal. Dampak positif dari sikap tersebut adalah...",
+        opsi: ["Menimbulkan kecemburuan sosial", "Terciptanya kerukunan, rasa aman, dan persatuan warga", "Menghilangkan tradisi masing-masing", "Membuat warga menjadi terpecah belah"],
+        benar: 1,
+        jelas: "Saling menjaga saat perayaan hari besar agama menciptakan rasa aman dan mempererat persatuan masyarakat.",
+        petunjuk: "Pelajari kembali dampak positif saling menghormati di Bagian B."
+      },
+      {
+        tanya: "8. Perhatikan perilaku berikut!\n(1) Berteman tanpa memilih-milih suku\n(2) Mengejek logat bicara teman\n(3) Bekerja sama dalam piket kelas\n(4) Menolak satu kelompok dengan teman berbeda agama\nPerilaku yang menghargai perbedaan ditunjukkan oleh nomor...",
+        opsi: ["(1) dan (2)", "(1) dan (3)", "(2) dan (4)", "(3) dan (4)"],
+        benar: 1,
+        jelas: "Nomor (1) dan (3) adalah contoh perilaku toleransi dan persatuan di sekolah.",
+        petunjuk: "Bedakan mana perilaku yang mempererat pertemanan dan mana yang memecah belah."
+      },
+      {
+        tanya: "9. Salah satu cara nyata yang dapat dilakukan siswa kelas VI untuk melestarikan kesenian tradisional Indonesia adalah...",
+        opsi: ["Malu menggunakan pakaian batik saat acara sekolah", "Menganggap tarian daerah sudah ketinggalan zaman", "Ikut berlatih dan tampil dalam pentas tari atau musik daerah di sekolah", "Hanya menyukai budaya luar negeri"],
+        benar: 2,
+        jelas: "Berlatih dan menampilkan kesenian daerah di sekolah adalah langkah nyata melestarikan budaya.",
+        petunjuk: "Baca kembali Bagian D tentang Cara Menjaga dan Melestarikan Keberagaman."
+      },
+      {
+        tanya: "10. Umat Hindu melaksanakan ibadah di Pura, sedangkan umat Buddha melaksanakan ibadah di...",
+        opsi: ["Masjid", "Gereja", "Vihara", "Klenteng"],
+        benar: 2,
+        jelas: "Tempat ibadah umat Buddha adalah Vihara, sedangkan Klenteng adalah tempat ibadah umat Khonghucu.",
+        petunjuk: "Periksa daftar 6 agama resmi dan tempat ibadahnya di Bagian A."
+      },
+      {
+        tanya: "11. Saat diskusi kelompok, pendapat Beni ditolak oleh teman-temannya karena berbeda suku. Tindakan ketua kelompok yang adil dan menjunjung persatuan adalah...",
+        opsi: ["Membiarkan Beni keluar dari kelompok", "Mendengarkan pendapat Beni dan menghargainya dalam musyawarah", "Menyetujui penolakan agar cepat selesai", "Meminta Beni diam saja selama diskusi"],
+        benar: 1,
+        jelas: "Setiap anggota kelompok berhak menyampaikan pendapat tanpa diskriminasi suku atau agama.",
+        petunjuk: "Ingat bahwa setiap manusia memiliki hak yang sama untuk dihormati (Bagian B)."
+      },
+      {
+        tanya: "12. Mengapa keberagaman budaya Indonesia justru dapat memperkuat persatuan bangsa apabila disikapi dengan bijak?",
+        opsi: ["Karena setiap daerah bersaing menjadi yang paling unggul", "Karena keberagaman menjadi kekayaan bersama yang saling melengkapi", "Karena budaya daerah lain harus dihapuskan", "Karena masyarakat dipaksa memiliki satu budaya saja"],
+        benar: 1,
+        jelas: "Keberagaman budaya adalah kekayaan nasional yang membuat bangsa Indonesia unik dan saling melengkapi.",
+        petunjuk: "Pahami makna semboyan Bhinneka Tunggal Ika."
+      },
+      {
+        tanya: "13. Di sekolah diadakan festival kuliner Nusantara. Siti membawa Pempek dari Palembang, sedangkan Wayan membawa Ayam Betutu dari Bali. Sikap terpuji yang sebaiknya ditunjukkan siswa adalah...",
+        opsi: ["Mencela rasa makanan dari daerah lain", "Saling mencicipi dengan sopan dan memuji kekayaan kuliner Nusantara", "Hanya mau memakan makanan daerahnya sendiri", "Membuang makanan yang tidak dikenal"],
+        benar: 1,
+        jelas: "Menghargai makanan tradisional daerah lain merupakan bentuk apresiasi terhadap keberagaman budaya.",
+        petunjuk: "Ingat kembali Studi Kasus 5 tentang menghargai makanan tradisional."
+      },
+      {
+        tanya: "14. Jika kita melihat dua orang teman bertengkar karena saling mengejek asal daerah masing-masing, tindakan terbaik yang harus kita lakukan adalah...",
+        opsi: ["Merekam pertengkaran mereka untuk disebarkan", "Ikut membela teman yang satu daerah dengan kita", "Melerai mereka dengan baik dan mengingatkan bahwa kita semua bersaudara", "Membiarkan saja sampai mereka lelah"],
+        benar: 2,
+        jelas: "Melerai pertengkaran dan mengingatkan pentingnya persatuan mencegah perpecahan di sekolah.",
+        petunjuk: "Pilih tindakan yang mendamaikan dan menjaga kerukunan."
+      },
+      {
+        tanya: "15. Sikap menghormati perbedaan agama dan budaya dalam kehidupan sehari-hari merupakan pengamalan nilai-nilai Pancasila, khususnya sila ke-...",
+        opsi: ["Pertama dan Ketiga", "Kedua dan Kelima", "Keempat saja", "Kelima saja"],
+        benar: 0,
+        jelas: "Menghormati agama adalah pengamalan Sila ke-1 (Ketuhanan Yang Maha Esa), dan menjaga persatuan dalam keberagaman adalah Sila ke-3 (Persatuan Indonesia).",
+        petunjuk: "Hubungkan toleransi beragama dengan Sila ke-1 dan persatuan bangsa dengan Sila ke-3."
+      }
+    ];
+
+    function renderQuizQuestion() {
+      const area = document.getElementById('quizArea');
+      const qIdx = appState.quiz.current;
+
+      if (appState.quiz.selesai || qIdx >= soalKuis15.length) {
+        appState.quiz.selesai = true;
+        appState.quiz.nilai = Math.round((appState.quiz.benar / 15) * 100);
+        document.getElementById('quizProgressBadge').innerText = "Selesai (15 / 15)";
+        document.getElementById('quizProgressBar').style.width = "100%";
+
+        area.innerHTML = `
+          <div class="text-center p-4 bg-light rounded-4 border">
+            <i class="bi bi-award-fill display-3 text-warning"></i>
+            <h3 class="fw-bold text-success mt-2">Kuis Evaluasi Selesai!</h3>
+            <p class="mb-3">Kamu telah menyelesaikan seluruh 15 soal evaluasi.</p>
+            <div class="row justify-content-center g-2 mb-4">
+              <div class="col-4 col-md-3">
+                <div class="p-3 bg-success text-white rounded-3">
+                  <small>Benar</small>
+                  <h3 class="fw-bold mb-0">${appState.quiz.benar}</h3>
+                </div>
+              </div>
+              <div class="col-4 col-md-3">
+                <div class="p-3 bg-danger text-white rounded-3">
+                  <small>Salah</small>
+                  <h3 class="fw-bold mb-0">${appState.quiz.salah}</h3>
+                </div>
+              </div>
+              <div class="col-4 col-md-3">
+                <div class="p-3 bg-primary text-white rounded-3">
+                  <small>Nilai Akhir</small>
+                  <h3 class="fw-bold mb-0">${appState.quiz.nilai}%</h3>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-edu btn-emas" onclick="showSection('refleksi')">
+              Lanjut ke Menu Refleksi & Hasil Belajar <i class="bi bi-arrow-right-circle ms-2"></i>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const soal = soalKuis15[qIdx];
+      const pct = Math.round(((qIdx + 1) / 15) * 100);
+      document.getElementById('quizProgressBadge').innerText = `Soal ${qIdx + 1} / 15`;
+      document.getElementById('quizProgressBar').style.width = pct + "%";
+
+      const huruf = ["A", "B", "C", "D"];
+      area.innerHTML = `
+        <div class="p-4 rounded-4 bg-light border mb-3">
+          <p class="fs-5 fw-bold text-dark mb-0" style="white-space: pre-line;">${soal.tanya}</p>
+        </div>
+        <div id="quizOptionsWrap">
+          ${soal.opsi.map((op, i) => `
+            <button class="quiz-opt" id="qopt-${i}" onclick="submitQuizAnswer(${i})">
+              <span class="badge bg-secondary me-2">${huruf[i]}</span> ${op}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedbackBox" class="mt-3"></div>
+        <div class="text-end mt-3 d-none" id="quizNextBtnWrap">
+          <button class="btn btn-primary btn-edu" onclick="nextQuizQuestion()">
+            ${qIdx === 14 ? 'Lihat Skor Akhir Evaluasi' : 'Soal Berikutnya'} <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function submitQuizAnswer(selectedIdx) {
+      if (appState.quiz.answered) return; // Jawaban terkunci setelah dikirim
+      appState.quiz.answered = true;
+
+      const soal = soalKuis15[appState.quiz.current];
+      const allBtns = document.querySelectorAll('.quiz-opt');
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('quizFeedbackBox');
+      if (selectedIdx === soal.benar) {
+        appState.quiz.benar++;
+        document.getElementById('qopt-' + selectedIdx).classList.add('correct');
+        fb.innerHTML = `
+          <div class="alert alert-success">
+            <strong><i class="bi bi-check-circle-fill me-1"></i> Jawaban Benar!</strong><br>
+            ${soal.jelas}
+          </div>
+        `;
+      } else {
+        appState.quiz.salah++;
+        document.getElementById('qopt-' + selectedIdx).classList.add('wrong');
+        document.getElementById('qopt-' + soal.benar).classList.add('correct');
+        fb.innerHTML = `
+          <div class="alert alert-warning">
+            <strong><i class="bi bi-lightbulb-fill me-1"></i> Jawaban Belum Tepat. Petunjuk Belajar:</strong><br>
+            ${soal.petunjuk}
+          </div>
+        `;
+      }
+      document.getElementById('quizNextBtnWrap').classList.remove('d-none');
+    }
+
+    function nextQuizQuestion() {
+      appState.quiz.current++;
+      appState.quiz.answered = false;
+      renderQuizQuestion();
+    }
+
+    // =========================================================================
+    // 6. REFLEKSI, HASIL BELAJAR & INTEGRASI GOOGLE SPREADSHEET + DOCS
+    // =========================================================================
+    function hitungPredikat(nilai) {
+      if (nilai >= 90) return "Sangat Baik (Duta Persatuan Nusantara)";
+      if (nilai >= 75) return "Baik (Pelajar Toleran)";
+      if (nilai >= 60) return "Cukup (Terus Berlatih)";
+      return "Perlu Bimbingan (Ayo Pelajari Materi Kembali)";
+    }
+
+    function getRefleksiGabungan() {
+      const r1 = document.getElementById('ref1').value.trim() || "-";
+      const r2 = document.getElementById('ref2').value.trim() || "-";
+      const r3 = document.getElementById('ref3').value.trim() || "-";
+      const r4 = document.getElementById('ref4').value.trim() || "-";
+      return `1. Hal baru: ${r1}\n2. Alasan menghormati: ${r2}\n3. Sikap yang diterapkan: ${r3}\n4. Cara menjaga persatuan: ${r4}`;
+    }
+
+    function getStudiKasusGabungan() {
+      saveCurrentKasusInputs();
+      return appState.kasusAnswers.map((k, i) => {
+        if (!k.masalah && !k.sikap) return `Kasus ${i + 1}: Belum diisi`;
+        return `Kasus ${i + 1} -> Masalah: ${k.masalah || '-'} | Sikap: ${k.sikap || '-'} | Solusi: ${k.solusi || '-'}`;
+      }).join("\n");
+    }
+
+    function tampilkanHasilAkhir() {
+      const totalGame = appState.scores.g1 + appState.scores.g2 + appState.scores.g3 + appState.scores.g4;
+      const nilai = appState.quiz.selesai ? appState.quiz.nilai : Math.round((appState.quiz.benar / 15) * 100);
+      const predikat = hitungPredikat(nilai);
+
+      document.getElementById('resNama').innerText = appState.nama || "Peserta Didik";
+      document.getElementById('resKelas').innerText = "Kelas: " + appState.kelas;
+      document.getElementById('resPredikat').innerText = predikat;
+      document.getElementById('resTotalGame').innerText = totalGame;
+      document.getElementById('resNilai').innerText = nilai;
+      document.getElementById('resBenar').innerText = appState.quiz.benar;
+      document.getElementById('resSalah').innerText = appState.quiz.salah;
+      document.getElementById('resRefleksiText').innerText = getRefleksiGabungan();
+
+      const card = document.getElementById('hasilBelajarCard');
+      card.classList.remove('d-none');
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function kirimKeSpreadsheet() {
+      const btn = document.getElementById('btnSimpanSpreadsheet');
+      const statusBox = document.getElementById('saveStatusAlert');
+      const nilai = appState.quiz.selesai ? appState.quiz.nilai : Math.round((appState.quiz.benar / 15) * 100);
+
+      const payload = {
+        nama: appState.nama || "Peserta Didik",
+        kelas: appState.kelas,
+        g1: appState.scores.g1,
+        g2: appState.scores.g2,
+        g3: appState.scores.g3,
+        g4: appState.scores.g4,
+        nilaiEvaluasi: nilai,
+        jumlahBenar: appState.quiz.benar,
+        jumlahSalah: appState.quiz.salah,
+        predikat: hitungPredikat(nilai),
+        refleksiLengkap: getRefleksiGabungan(),
+        studiKasusLengkap: getStudiKasusGabungan(),
+        status: appState.quiz.selesai ? "Selesai Lengkap" : "Selesai Sebagian"
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan ke Spreadsheet & Membuat Google Docs...`;
+      statusBox.className = "alert alert-info no-print";
+      statusBox.classList.remove('d-none');
+      statusBox.innerText = "Sedang mengirim data ke Google Spreadsheet dan membuat Laporan Google Docs...";
+
+      if (typeof google !== 'undefined' && google.script) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            btn.disabled = false;
+            btn.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i> Tersimpan di Spreadsheet!`;
+            if (res.success) {
+              statusBox.className = "alert alert-success fw-bold no-print";
+              statusBox.innerText = "✅ " + res.message;
+              if (res.docUrl && res.docUrl.startsWith("http")) {
+                document.getElementById('btnOpenGeneratedDoc').href = res.docUrl;
+                document.getElementById('generatedDocContainer').classList.remove('d-none');
+              }
+            } else {
+              statusBox.className = "alert alert-danger no-print";
+              statusBox.innerText = "❌ " + res.message;
+            }
+          })
+          .withFailureHandler(function(err) {
+            btn.disabled = false;
+            statusBox.className = "alert alert-danger no-print";
+            statusBox.innerText = "Gagal terhubung ke server: " + err.message;
+          })
+          .simpanHasilBelajar(payload);
+      } else {
+        setTimeout(() => {
+          btn.disabled = false;
+          statusBox.className = "alert alert-warning no-print";
+          statusBox.innerText = "Mode Pratinjau Lokal: Deploy ke Google Apps Script Web App agar penyimpanan otomatis ke Spreadsheet & Docs aktif.";
+        }, 800);
+      }
+    }
+
+    // =========================================================================
+    // 7. DASHBOARD GURU
+    // =========================================================================
+    function muatDashboardGuru() {
+      const pin = document.getElementById('inputPinGuru').value.trim();
+      if (!pin) {
+        alert("Masukkan PIN Guru terlebih dahulu!");
+        return;
+      }
+
+      if (typeof google !== 'undefined' && google.script) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (!res.success) {
+              alert(res.message);
+              return;
+            }
+            document.getElementById('guruLoginBox').classList.add('d-none');
+            document.getElementById('guruDashboardContent').classList.remove('d-none');
+
+            document.getElementById('statTotalSiswa').innerText = res.stats.totalSiswa;
+            document.getElementById('statRataRata').innerText = res.stats.rataRata;
+            document.getElementById('statTertinggi').innerText = res.stats.tertinggi;
+            document.getElementById('statTerendah').innerText = res.stats.terendah;
+            document.getElementById('btnBukaSpreadsheet').href = res.spreadsheetUrl;
+
+            // Isi form konfigurasi Google Docs
+            document.getElementById('cfgDocMateri').value = res.config.docMateri;
+            document.getElementById('cfgDocLkpd').value = res.config.docLkpd;
+            document.getElementById('cfgDocLaporan').value = res.config.docLaporan;
+
+            appState.dashboardRows = res.rows;
+            const tbody = document.getElementById('tabelGuruBody');
+            if (res.rows.length === 0) {
+              tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted">Belum ada peserta didik yang mengirimkan hasil belajar.</td></tr>`;
+            } else {
+              tbody.innerHTML = res.rows.map(r => `
+                <tr>
+                  <td class="small">${r.timestamp}</td>
+                  <td class="fw-bold">${r.nama}</td>
+                  <td>${r.kelas}</td>
+                  <td>${r.totalGame}</td>
+                  <td><span class="badge bg-success fs-6">${r.nilai}</span></td>
+                  <td>${r.benar} / ${r.salah}</td>
+                  <td class="small" style="max-width:240px; white-space:pre-line;">${r.refleksi}</td>
+                  <td>
+                    ${r.docUrl && r.docUrl.startsWith('http')
+                      ? `<a href="${r.docUrl}" target="_blank" class="btn btn-sm btn-outline-primary">Buka Docs</a>`
+                      : `<span class="text-muted small">-</span>`}
+                  </td>
+                </tr>
+              `).join('');
+            }
+          })
+          .getDashboardData(pin);
+      } else {
+        alert("Dashboard Guru aktif setelah aplikasi di-deploy sebagai Google Apps Script Web App.");
+      }
+    }
+
+    function simpanKonfigurasiDocs() {
+      const pin = document.getElementById('inputPinGuru').value.trim();
+      const newCfg = {
+        pin: pin,
+        docMateri: document.getElementById('cfgDocMateri').value.trim(),
+        docLkpd: document.getElementById('cfgDocLkpd').value.trim(),
+        docLaporan: document.getElementById('cfgDocLaporan').value.trim()
+      };
+      google.script.run.withSuccessHandler(function(res) {
+        alert(res.message);
+        if (res.success) applyDocsLinks(newCfg);
+      }).saveAppConfig(newCfg);
+    }
+
+    function unduhRekapCSV() {
+      if (!appState.dashboardRows || appState.dashboardRows.length === 0) {
+        alert("Belum ada data untuk diunduh.");
+        return;
+      }
+      let csv = "Timestamp,Nama Peserta Didik,Kelas,Game 1,Game 2,Game 3,Game 4,Total Game,Nilai Evaluasi,Benar,Salah,Status\n";
+      appState.dashboardRows.forEach(r => {
+        csv += `"${r.timestamp}","${r.nama}","${r.kelas}",${r.g1},${r.g2},${r.g3},${r.g4},${r.totalGame},${r.nilai},${r.benar},${r.salah},"${r.status}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Rekap_Nilai_PPKn_Kelas6.csv";
+      link.click();
+    }
+  </script>
+</body>
+</html>
